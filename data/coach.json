@@ -1,0 +1,426 @@
+{
+  "Barbell_Bench_Press_-_Medium_Grip": {
+    "name": "Barbell Bench Press",
+    "hits": "Mid chest, with the front shoulders and triceps helping.",
+    "tips": ["Squeeze your shoulder blades together and keep them pinned to the bench.", "Lower the bar to mid-chest with elbows about 45° from your body.", "Drive your feet into the floor and press up and slightly back."],
+    "mistakes": ["Flaring elbows out to 90°, which is hard on the shoulders.", "Bouncing the bar off your chest.", "Lifting your hips off the bench to finish a rep."]
+  },
+  "Barbell_Incline_Bench_Press_-_Medium_Grip": {
+    "name": "Incline Barbell Bench Press",
+    "hits": "Upper chest and front shoulders, plus triceps.",
+    "tips": ["Set the bench to 30–45°. Steeper turns it into a shoulder press.", "Touch the bar just below your collarbone."],
+    "mistakes": ["Bench set too steep.", "Arching so hard the incline disappears.", "Letting the bar drift toward your neck or belly."]
+  },
+  "Dumbbell_Bench_Press": {
+    "hits": "Chest, front shoulders and triceps, each side working on its own.",
+    "tips": ["Lower until the dumbbells are level with your chest for a full stretch.", "Press up and slightly in, but don't clank them together."],
+    "mistakes": ["Cutting the range short.", "Letting your wrists bend back.", "Dropping the dumbbells out to the sides at the end. Bring them to your chest first."]
+  },
+  "Incline_Dumbbell_Press": {
+    "hits": "Upper chest and front shoulders.",
+    "tips": ["Use a 30–45° bench with your shoulder blades back and down.", "Lower slowly to upper-chest level."],
+    "mistakes": ["Flaring elbows straight out.", "Rushing the lowering part.", "Pressing up over your face instead of over your upper chest."]
+  },
+  "Dumbbell_Flyes": {
+    "name": "Dumbbell Fly",
+    "hits": "Chest, with a big stretch at the bottom.",
+    "tips": ["Keep a soft, fixed bend in your elbows, like hugging a tree.", "Lower until you feel a chest stretch, not shoulder strain."],
+    "mistakes": ["Bending the elbows more each rep until it becomes a press.", "Going too heavy and too deep.", "Banging the dumbbells together at the top."]
+  },
+  "Cable_Crossover": {
+    "hits": "Chest, especially the inner and lower part.",
+    "tips": ["Step forward with a slight lean and move your arms in a wide arc.", "Squeeze your hands together in front of you for a second."],
+    "mistakes": ["Swaying your body to move the weight.", "Bending and straightening your elbows.", "Letting your shoulders roll forward."]
+  },
+  "Butterfly": {
+    "name": "Pec Deck (Butterfly)",
+    "hits": "Chest only. A good finisher.",
+    "tips": ["Set the seat so the handles line up with your chest.", "Return slowly and don't let the stack slam."],
+    "mistakes": ["Shrugging your shoulders up.", "Going too heavy and doing half reps.", "Letting your arms go too far back."]
+  },
+  "Machine_Bench_Press": {
+    "name": "Machine Chest Press",
+    "hits": "Chest, front shoulders and triceps, with no balancing needed.",
+    "tips": ["Set the seat so the handles start at mid-chest.", "Keep your back flat on the pad the whole time."],
+    "mistakes": ["Seat set too high or too low.", "Slamming your elbows into lockout.", "Arching your back off the pad."]
+  },
+  "Pushups": {
+    "name": "Push-Up",
+    "hits": "Chest, triceps and front shoulders, with your core holding you straight.",
+    "tips": ["Keep one straight line from head to heels.", "Hands just outside your shoulders. Lower until your chest is a fist from the floor."],
+    "mistakes": ["Hips sagging or piking up.", "Half reps.", "Flaring your elbows straight out."]
+  },
+  "Dips_-_Chest_Version": {
+    "name": "Chest Dip",
+    "log": "reps",
+    "hits": "Lower chest, triceps and front shoulders.",
+    "tips": ["Lean your torso forward about 30° to aim it at the chest.", "Go down until your upper arms are about parallel to the floor."],
+    "mistakes": ["Dropping too deep, which strains the shoulders.", "Shrugging your shoulders up to your ears.", "Swinging your legs."]
+  },
+  "Barbell_Deadlift": {
+    "hits": "The whole back of your body: glutes, hamstrings, lower back, traps and grip.",
+    "tips": ["Bar over mid-foot with your shins close to it.", "Brace your core, chest up, then push the floor away.", "Keep the bar sliding up your legs."],
+    "mistakes": ["Rounding your lower back.", "Hips shooting up first, which turns it into a stiff-leg pull.", "Leaning back at the top.", "Letting the bar drift away from your body."]
+  },
+  "Pullups": {
+    "name": "Pull-Up",
+    "log": "reps",
+    "hits": "Lats and upper back, with the biceps helping.",
+    "tips": ["Start from a dead hang and pull your chest toward the bar.", "Think about driving your elbows down to your pockets."],
+    "mistakes": ["Swinging or kipping.", "Half reps.", "Shrugging up instead of pulling your shoulders down."]
+  },
+  "Chin-Up": {
+    "log": "reps",
+    "hits": "Lats and biceps (palms facing you).",
+    "tips": ["Hands about shoulder-width apart, palms toward you.", "Lower all the way to straight arms each rep."],
+    "mistakes": ["Swinging your legs for momentum.", "Craning your chin over the bar instead of pulling your chest up.", "Dropping fast on the way down."]
+  },
+  "Wide-Grip_Lat_Pulldown": {
+    "name": "Lat Pulldown (Wide Grip)",
+    "hits": "Lats (back width), plus biceps and rear shoulders.",
+    "tips": ["Pull the bar to your upper chest with your chest up.", "Lead with your elbows and squeeze your lats at the bottom."],
+    "mistakes": ["Pulling the bar behind your neck.", "Leaning way back and yanking.", "Letting the weight snap your arms back up."]
+  },
+  "Seated_Cable_Rows": {
+    "name": "Seated Cable Row",
+    "hits": "Middle back and lats, plus rear shoulders and biceps.",
+    "tips": ["Sit tall and pull the handle to your belly button.", "Squeeze your shoulder blades together, pause, then release slowly."],
+    "mistakes": ["Rocking your torso back and forth.", "Rounding your back on the return.", "Shrugging your shoulders."]
+  },
+  "Bent_Over_Barbell_Row": {
+    "hits": "Middle back, lats and rear shoulders, with your lower back holding the position.",
+    "tips": ["Hinge to about 45° with a flat back and soft knees.", "Pull the bar to your lower chest or upper belly."],
+    "mistakes": ["Standing up a little more every rep.", "Rounding your back.", "Jerking the weight up with your hips."]
+  },
+  "One-Arm_Dumbbell_Row": {
+    "hits": "Lats and middle back, one side at a time.",
+    "tips": ["Keep a flat back and pull the dumbbell toward your hip.", "Keep your shoulders square to the floor."],
+    "mistakes": ["Twisting your torso to lift the weight.", "Pulling up to your chest with your biceps.", "Rushing the reps."]
+  },
+  "T-Bar_Row_with_Handle": {
+    "name": "T-Bar Row",
+    "hits": "Middle back and lats, built for heavy rowing.",
+    "tips": ["Hinge with a flat back and keep your chest up.", "Pull the handle to your chest and squeeze your shoulder blades."],
+    "mistakes": ["Standing too upright so it becomes a shrug.", "Rounding your lower back.", "Bouncing the plates off the floor."]
+  },
+  "Face_Pull": {
+    "hits": "Rear shoulders and upper back. Great for posture.",
+    "tips": ["Set the rope at face height and pull it toward your forehead with your hands apart.", "Finish with your thumbs pointing back."],
+    "mistakes": ["Going too heavy and leaning back.", "Pulling to your chest instead of your face.", "Letting your elbows drop low."]
+  },
+  "Straight-Arm_Pulldown": {
+    "hits": "Lats, with almost no biceps.",
+    "tips": ["Keep your arms nearly straight and sweep the bar down to your thighs.", "Hinge slightly at the hips."],
+    "mistakes": ["Bending your elbows, which turns it into a pushdown.", "Using your body weight to pull.", "Shrugging."]
+  },
+  "Hyperextensions_Back_Extensions": {
+    "name": "Back Extension",
+    "log": "reps",
+    "hits": "Lower back, glutes and hamstrings.",
+    "tips": ["Set the pad just below your hip bones.", "Rise until your body is in a straight line, and no further."],
+    "mistakes": ["Over-arching at the top.", "Swinging up fast.", "Cranking your neck up to look forward."]
+  },
+  "Barbell_Shrug": {
+    "hits": "Upper traps.",
+    "tips": ["Lift your shoulders straight up toward your ears and pause.", "Keep your arms straight."],
+    "mistakes": ["Rolling your shoulders in circles.", "Bending your elbows.", "Bouncing heavy weight through a tiny range."]
+  },
+  "Standing_Military_Press": {
+    "name": "Overhead Press (Barbell)",
+    "hits": "Front and side shoulders, triceps and upper chest, with your core keeping you stable.",
+    "tips": ["Squeeze your glutes and brace so your back doesn't arch.", "Tip your head back slightly, press straight up, then bring your head through."],
+    "mistakes": ["Leaning back with a big arch in your lower back.", "Pressing out in front instead of overhead.", "Using your legs to drive it up."]
+  },
+  "Dumbbell_Shoulder_Press": {
+    "hits": "Front and side shoulders, plus triceps.",
+    "tips": ["Start at ear level, palms forward, and press up without clanking.", "Use a bench with a back support."],
+    "mistakes": ["Arching off the back pad.", "Lowering only halfway.", "Letting your elbows drift far behind your body."]
+  },
+  "Arnold_Dumbbell_Press": {
+    "name": "Arnold Press",
+    "hits": "All three parts of the shoulder, especially the front.",
+    "tips": ["Start with your palms facing you and rotate them forward as you press."],
+    "mistakes": ["Rushing the rotation.", "Going too heavy.", "Arching your back."]
+  },
+  "Side_Lateral_Raise": {
+    "hits": "Side shoulders. This is what makes shoulders look wider.",
+    "tips": ["Keep a slight bend in your elbows and raise out to the sides to shoulder height.", "Lead with your elbows. Hands never go higher than your elbows."],
+    "mistakes": ["Swinging the weight up.", "Shrugging your traps up.", "Going too heavy, which makes everything above go wrong."]
+  },
+  "Front_Dumbbell_Raise": {
+    "hits": "Front shoulders.",
+    "tips": ["Raise to eye level and lower slowly."],
+    "mistakes": ["Swinging with your body.", "Leaning back.", "Going too heavy. Front delts already work hard in every press."]
+  },
+  "Reverse_Flyes": {
+    "name": "Rear Delt Fly",
+    "hits": "Rear shoulders and upper back.",
+    "tips": ["Hinge forward with a flat back and raise your arms out wide with soft elbows.", "Squeeze between your shoulder blades at the top."],
+    "mistakes": ["Using momentum.", "Shrugging your traps up.", "Bending your elbows so it turns into a row."]
+  },
+  "Upright_Barbell_Row": {
+    "name": "Barbell Upright Row",
+    "hits": "Side shoulders and traps.",
+    "tips": ["Grip a little wider than your shoulders.", "Stop when your elbows reach shoulder height."],
+    "mistakes": ["Pulling too high, which can pinch the shoulders.", "Using a narrow grip.", "Heavy, jerky reps."]
+  },
+  "Barbell_Curl": {
+    "hits": "Biceps, plus forearms.",
+    "tips": ["Keep your elbows pinned at your sides.", "Lower slowly all the way down."],
+    "mistakes": ["Swinging your body.", "Letting your elbows move forward.", "Half reps."]
+  },
+  "Dumbbell_Bicep_Curl": {
+    "hits": "Biceps.",
+    "tips": ["Turn your palms up as you lift and squeeze at the top.", "Keep your elbows still at your sides."],
+    "mistakes": ["Swinging the weight up.", "Dropping it fast on the way down.", "Letting your shoulders roll forward."]
+  },
+  "Hammer_Curls": {
+    "name": "Hammer Curl",
+    "hits": "Brachialis and forearms, which build arm thickness, plus biceps.",
+    "tips": ["Keep your thumbs pointing up the whole time."],
+    "mistakes": ["Swinging.", "Elbows drifting forward.", "Going too fast."]
+  },
+  "Preacher_Curl": {
+    "hits": "Biceps, with no way to cheat.",
+    "tips": ["Tuck your armpits snug over the top of the pad.", "Lower slowly to almost straight arms."],
+    "mistakes": ["Dropping fast into the bottom, which strains the elbow.", "Lifting your shoulders or hips off the seat.", "Going too heavy."]
+  },
+  "Concentration_Curls": {
+    "name": "Concentration Curl",
+    "hits": "Biceps, strict and one arm at a time.",
+    "tips": ["Brace your elbow against your inner thigh.", "Squeeze hard at the top for a second."],
+    "mistakes": ["Swinging your shoulder to lift.", "Moving your elbow off your thigh.", "Not going all the way down."]
+  },
+  "Triceps_Pushdown": {
+    "name": "Triceps Pushdown (Bar)",
+    "hits": "Triceps.",
+    "tips": ["Tuck your elbows at your sides. Only your forearms move.", "Lock out fully and squeeze."],
+    "mistakes": ["Elbows flaring or moving forward.", "Leaning over the bar and using your body weight.", "Letting the bar ride up past your chest."]
+  },
+  "Triceps_Pushdown_-_Rope_Attachment": {
+    "name": "Rope Triceps Pushdown",
+    "hits": "Triceps, especially the outer part.",
+    "tips": ["Spread the rope ends apart at the bottom.", "Keep your elbows glued to your sides."],
+    "mistakes": ["Elbows drifting forward.", "Using your shoulders to push.", "Stopping short of a full lockout."]
+  },
+  "EZ-Bar_Skullcrusher": {
+    "name": "Skull Crusher (EZ Bar)",
+    "hits": "Triceps, especially the long head.",
+    "tips": ["Keep your upper arms still and angled slightly back.", "Lower the bar to your forehead or just behind your head."],
+    "mistakes": ["Elbows flaring out.", "Moving your upper arms so it becomes a press.", "Going too heavy or too fast near your face."]
+  },
+  "Close-Grip_Barbell_Bench_Press": {
+    "hits": "Triceps and inner chest.",
+    "tips": ["Hands about shoulder-width apart, not touching.", "Keep your elbows tucked close to your body."],
+    "mistakes": ["Grip too narrow, which hurts the wrists.", "Elbows flaring out.", "Bouncing the bar off your chest."]
+  },
+  "Cable_Rope_Overhead_Triceps_Extension": {
+    "name": "Overhead Rope Triceps Extension",
+    "hits": "Triceps long head, in a stretched position.",
+    "tips": ["Keep your elbows pointing forward, close to your head."],
+    "mistakes": ["Elbows flaring out wide.", "Arching your lower back.", "Moving your shoulders instead of your elbows."]
+  },
+  "Tricep_Dumbbell_Kickback": {
+    "name": "Dumbbell Triceps Kickback",
+    "hits": "Triceps.",
+    "tips": ["Keep your upper arm parallel to the floor and still.", "Straighten fully and squeeze."],
+    "mistakes": ["Swinging the weight.", "Upper arm dropping down.", "Going too heavy."]
+  },
+  "Bench_Dips": {
+    "name": "Bench Dip",
+    "log": "reps",
+    "hits": "Triceps.",
+    "tips": ["Keep your hips close to the bench.", "Lower until your elbows are at about 90°."],
+    "mistakes": ["Going too deep, which strains the shoulders.", "Shrugging your shoulders up.", "Elbows flaring out."]
+  },
+  "Barbell_Squat": {
+    "name": "Barbell Back Squat",
+    "hits": "Quads, glutes and inner thighs, with your hamstrings and lower back stabilising.",
+    "tips": ["Feet about shoulder-width apart, toes slightly out.", "Brace, then sit your hips back and down with your knees tracking over your toes.", "Go as deep as you can with a flat back. Aim for thighs parallel to the floor."],
+    "mistakes": ["Knees caving in.", "Heels lifting off the floor.", "Lower back rounding at the bottom.", "Chest collapsing forward."]
+  },
+  "Front_Barbell_Squat": {
+    "name": "Front Squat",
+    "hits": "Quads and upper back.",
+    "tips": ["Rest the bar on your front shoulders with your elbows high.", "Stay upright the whole way down."],
+    "mistakes": ["Elbows dropping, so the bar rolls forward.", "Rounding your upper back.", "Heels lifting."]
+  },
+  "Goblet_Squat": {
+    "hits": "Quads, glutes and core. A great way to learn the squat.",
+    "tips": ["Hold the weight at your chest.", "At the bottom, your elbows go inside your knees."],
+    "mistakes": ["Leaning forward and dropping the weight away from your chest.", "Knees caving in.", "Squatting only halfway down."]
+  },
+  "Leg_Press": {
+    "hits": "Quads, glutes and hamstrings.",
+    "tips": ["Feet shoulder-width apart in the middle of the platform. Lower until your knees are at about 90°.", "Push through your whole foot."],
+    "mistakes": ["Hips and lower back peeling off the seat at the bottom.", "Snapping your knees locked at the top.", "Tiny bouncing reps with too much weight."]
+  },
+  "Hack_Squat": {
+    "hits": "Quads, with less load on your back.",
+    "tips": ["Feet shoulder-width apart in the middle of the platform.", "Control the way down and keep your back flat on the pad."],
+    "mistakes": ["Knees caving in.", "Heels lifting.", "Locking your knees hard at the top."]
+  },
+  "Romanian_Deadlift": {
+    "hits": "Hamstrings and glutes, with your lower back holding the position.",
+    "tips": ["Keep soft knees and push your hips back, like closing a car door with your bum.", "Slide the bar down your thighs to mid-shin with a flat back."],
+    "mistakes": ["Rounding your back to reach lower.", "Bending your knees so it becomes a squat.", "Letting the bar drift away from your legs."]
+  },
+  "Sumo_Deadlift": {
+    "hits": "Glutes, inner thighs, quads and back.",
+    "tips": ["Wide stance, toes out, hands inside your knees.", "Push your knees out as you lift."],
+    "mistakes": ["Hips starting too high.", "Rounding your back.", "Knees caving in."]
+  },
+  "Dumbbell_Lunges": {
+    "name": "Dumbbell Lunge",
+    "hits": "Quads and glutes, plus balance.",
+    "tips": ["Take a step long enough that both knees reach about 90°.", "Front knee tracks over your toes, torso upright."],
+    "mistakes": ["Front knee caving in.", "Steps too short, so your front heel lifts.", "Banging your back knee on the floor."]
+  },
+  "Split_Squat_with_Dumbbells": {
+    "name": "Dumbbell Split Squat",
+    "hits": "Quads and glutes, one leg at a time.",
+    "tips": ["Rest your back foot on a bench to make it a Bulgarian split squat.", "Most of your weight stays on your front leg."],
+    "mistakes": ["Front foot too close to the bench.", "Leaning way forward.", "Pushing off with your back leg."]
+  },
+  "Leg_Extensions": {
+    "name": "Leg Extension",
+    "hits": "Quads, on their own.",
+    "tips": ["Line your knee up with the machine's pivot point.", "Pause and squeeze at the top."],
+    "mistakes": ["Kicking or swinging the weight.", "Lifting your hips off the seat.", "Going too heavy."]
+  },
+  "Lying_Leg_Curls": {
+    "name": "Lying Leg Curl",
+    "hits": "Hamstrings.",
+    "tips": ["Keep your hips pressed into the pad.", "Curl your heels toward your glutes and lower slowly."],
+    "mistakes": ["Hips lifting off the pad.", "Jerky reps.", "Partial range."]
+  },
+  "Seated_Leg_Curl": {
+    "hits": "Hamstrings, in a stretched position.",
+    "tips": ["Lock the thigh pad down snugly.", "Pull your heels down and back, then return slowly."],
+    "mistakes": ["Letting the weight yank your legs back up.", "Leaning back to help.", "Partial range."]
+  },
+  "Barbell_Hip_Thrust": {
+    "hits": "Glutes, plus hamstrings.",
+    "tips": ["Upper back on the bench edge, feet flat, shins vertical at the top.", "Tuck your chin, keep your ribs down and squeeze your glutes hard at the top."],
+    "mistakes": ["Arching your lower back instead of extending your hips.", "Feet too far away or too close.", "Not reaching full hip extension."]
+  },
+  "Standing_Calf_Raises": {
+    "name": "Standing Calf Raise",
+    "hits": "Calves (the upper part).",
+    "tips": ["Get a full stretch at the bottom and pause, then rise high onto your toes."],
+    "mistakes": ["Bouncing.", "Bending your knees to help.", "Moving through a tiny range."]
+  },
+  "Seated_Calf_Raise": {
+    "hits": "The lower calf (soleus).",
+    "tips": ["Pause at the bottom stretch and squeeze at the top."],
+    "mistakes": ["Bouncing out of the bottom.", "Partial reps.", "Rushing."]
+  },
+  "Bodyweight_Squat": {
+    "hits": "Quads and glutes.",
+    "tips": ["Arms forward for balance and sit back like there's a chair behind you.", "Keep your weight in your heels and mid-foot."],
+    "mistakes": ["Knees caving in.", "Heels lifting.", "Rounding your back."]
+  },
+  "One-Arm_Kettlebell_Swings": {
+    "name": "Kettlebell Swing",
+    "hits": "Glutes, hamstrings and core. It's a hip hinge, not a squat.",
+    "tips": ["Hike the bell back between your legs, then snap your hips forward.", "Your arms are just ropes. The bell floats up to chest height."],
+    "mistakes": ["Squatting instead of hinging.", "Lifting with your arms and shoulders.", "Rounding your back."]
+  },
+  "Plank": {
+    "log": "time",
+    "hits": "Core: abs, obliques and deep stabilisers.",
+    "tips": ["Elbows under your shoulders, body in a straight line.", "Squeeze your glutes and brace like someone is about to poke your belly."],
+    "mistakes": ["Hips sagging.", "Bum too high.", "Holding your breath."]
+  },
+  "Side_Bridge": {
+    "name": "Side Plank",
+    "log": "time",
+    "hits": "Obliques and the sides of your core.",
+    "tips": ["Elbow under your shoulder, hips pushed up in a straight line."],
+    "mistakes": ["Hips dropping.", "Rolling forward or back.", "Shoulder shrugged up to your ear."]
+  },
+  "Crunches": {
+    "name": "Crunch",
+    "hits": "Upper abs.",
+    "tips": ["Curl your ribs toward your hips. Your lower back stays on the floor."],
+    "mistakes": ["Pulling on your neck.", "Using momentum.", "Coming up too high, which turns it into a sit-up."]
+  },
+  "Hanging_Leg_Raise": {
+    "log": "reps",
+    "hits": "Lower abs and hip flexors.",
+    "tips": ["Curl your pelvis up, don't just lift your legs.", "Hang still with no swinging."],
+    "mistakes": ["Swinging.", "Lifting only your legs from the hips.", "Dropping your legs fast."]
+  },
+  "Russian_Twist": {
+    "hits": "Obliques.",
+    "tips": ["Rotate from your ribcage, not just your arms.", "Keep your chest up and back straight."],
+    "mistakes": ["Rounding your back.", "Moving only your arms.", "Going too fast."]
+  },
+  "Cable_Crunch": {
+    "hits": "Abs, with weight you can add to.",
+    "tips": ["Kneel with the rope by your head and curl your elbows toward your thighs by rounding your spine."],
+    "mistakes": ["Hinging at the hips instead of crunching.", "Pulling with your arms.", "Going too heavy."]
+  },
+  "Dead_Bug": {
+    "log": "reps",
+    "hits": "Deep core. Teaches you to keep your back flat.",
+    "tips": ["Press your lower back into the floor the whole time.", "Move slowly and breathe out as you extend."],
+    "mistakes": ["Back arching off the floor.", "Moving fast.", "Holding your breath."]
+  },
+  "Mountain_Climbers": {
+    "name": "Mountain Climber",
+    "log": "time",
+    "hits": "Core, shoulders and cardio.",
+    "tips": ["Keep your hips low and shoulders over your wrists."],
+    "mistakes": ["Bum up in the air.", "Bouncing your hips.", "Short, lazy knee drives."]
+  },
+  "Burpees": {
+    "name": "Burpee",
+    "log": "reps",
+    "hits": "Full body plus cardio.",
+    "tips": ["Land softly and keep your core tight in the plank part."],
+    "mistakes": ["Hips sagging in the plank.", "Landing stiff-legged.", "Rushing with sloppy form."]
+  },
+  "Running_Treadmill": {
+    "name": "Treadmill Run",
+    "hits": "Heart and lungs, plus legs.",
+    "tips": ["Land under your hips with short, quick steps.", "A 1% incline feels closer to running outside."],
+    "mistakes": ["Holding the handrails.", "Overstriding and slamming your heels.", "Looking down at your feet."]
+  },
+  "Walking_Treadmill": {
+    "name": "Treadmill Walk",
+    "hits": "Heart and lungs, legs. Easy on the joints.",
+    "tips": ["Incline walking (5–12%) burns a lot with little impact."],
+    "mistakes": ["Leaning on the rails at a high incline.", "Hunching over.", "Taking tiny steps."]
+  },
+  "Bicycling_Stationary": {
+    "name": "Stationary Bike",
+    "hits": "Heart and lungs, quads and glutes.",
+    "tips": ["Set the seat so your knee is slightly bent at the bottom of the pedal stroke."],
+    "mistakes": ["Seat too low.", "Bouncing in the saddle.", "Rounding your back."]
+  },
+  "Rowing_Stationary": {
+    "name": "Rowing Machine",
+    "hits": "Full body (legs, back and arms) plus cardio.",
+    "tips": ["Order: legs, then lean back, then arms. Reverse it on the way back.", "About 60% of the power comes from your legs."],
+    "mistakes": ["Pulling with your arms first.", "Rounding your back.", "Bending your knees before your hands clear them on the return."]
+  },
+  "Elliptical_Trainer": {
+    "name": "Elliptical",
+    "hits": "Heart and lungs, legs, low impact.",
+    "tips": ["Stand tall and push through your heels."],
+    "mistakes": ["Leaning on the handles.", "Staying up on your toes.", "Resistance set too low."]
+  },
+  "Stairmaster": {
+    "name": "Stair Climber",
+    "hits": "Heart and lungs, glutes and quads.",
+    "tips": ["Put your full foot on each step and stand tall."],
+    "mistakes": ["Leaning on the rails.", "Taking tiny steps on your toes.", "Hunching forward."]
+  },
+  "Rope_Jumping": {
+    "name": "Jump Rope",
+    "hits": "Heart and lungs, calves and coordination.",
+    "tips": ["Take small jumps and turn the rope with your wrists."],
+    "mistakes": ["Jumping too high.", "Swinging from the shoulders.", "Landing flat-footed."]
+  }
+}
