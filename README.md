@@ -1,6 +1,6 @@
 # Spotter: gym log for iPhone
 
-A home-screen web app (PWA). Pick exercises, watch the demo loop, read where each one hits and what people get wrong, and log weight × reps, reps only, or time. You don't need a Mac or the App Store.
+A home-screen web app (PWA). Pick exercises, watch the demo loop, read where each one hits and what people get wrong, and log weight × reps, reps only, or time (with a start/stop timer or typed in). Group exercises into a circuit to do them back to back, round after round. You don't need a Mac or the App Store.
 
 ## Put it on your iPhone (one time)
 

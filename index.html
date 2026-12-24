@@ -18,14 +18,14 @@
   --bg:#f2f2f7;--card:#fff;--card2:#fff;--sheet:#f2f2f7;--segon:#fff;
   --ink:#000;--ink2:rgba(60,60,67,.6);--ink3:rgba(60,60,67,.3);
   --sep:rgba(60,60,67,.2);--fill:rgba(118,118,128,.12);--fill2:rgba(118,118,128,.2);
-  --tint:#007aff;--green:#34c759;--red:#ff3b30;--t-red:#d70015;--orange:#ff9500;--t-orange:#c93400;
+  --tint:#007aff;--green:#34c759;--t-green:#1f7a35;--red:#ff3b30;--t-red:#d70015;--orange:#ff9500;--t-orange:#c93400;
   --bar:rgba(242,242,247,.82);--glass:rgba(255,255,255,.75);--edge:rgba(0,0,0,.08);--pill:#1c1c1e;
   color-scheme:light}
 @media (prefers-color-scheme:dark){:root{
   --bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--sheet:#1c1c1e;--segon:#636366;
   --ink:#fff;--ink2:rgba(235,235,245,.6);--ink3:rgba(235,235,245,.3);
   --sep:rgba(84,84,88,.6);--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.34);
-  --tint:#0a84ff;--green:#30d158;--red:#ff453a;--t-red:#ff6961;--orange:#ff9f0a;--t-orange:#ff9f0a;
+  --tint:#0a84ff;--green:#30d158;--t-green:#30d158;--red:#ff453a;--t-red:#ff6961;--orange:#ff9f0a;--t-orange:#ff9f0a;
   --bar:rgba(0,0,0,.78);--glass:rgba(44,44,46,.7);--edge:rgba(255,255,255,.12);--pill:#3a3a3c;
   color-scheme:dark}}
 *{box-sizing:border-box}
@@ -167,7 +167,7 @@ ul.notes{list-style:none;padding:4px 16px}
 .pad-b{padding:20px 16px 0}
 
 /* log sheet */
-.stack>*+*{margin-top:14px}
+.stack.stack>*+*{margin-top:14px}
 .lg-top{display:flex;gap:14px;align-items:center;padding:0 16px}
 .lg-top h2{margin:0;font-size:21px;line-height:1.2;font-weight:700}
 .lg-top p{margin:3px 0 6px;font-size:14px;color:var(--ink2)}
@@ -191,6 +191,23 @@ ul.notes{list-style:none;padding:4px 16px}
 .srow.done input{background:color-mix(in srgb,var(--green) 16%,transparent)}
 .del{width:28px;height:44px;border:0;background:none;color:var(--ink3);display:grid;place-items:center;padding:0}
 .addset{display:flex;align-items:center;justify-content:center;gap:6px;width:calc(100% - 24px);height:44px;margin:6px 12px 6px;border:0;border-radius:12px;background:var(--fill);color:var(--tint);font-size:16px;font-weight:600}
+/* set timer */
+.timer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px 20px}
+.timer div{display:grid;gap:4px;justify-items:start}
+.timer small{font-size:13px;font-weight:600;color:var(--ink2)}
+.clock{font-size:56px;line-height:1;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tbtn{flex:none;width:84px;height:84px;border-radius:50%;border:0;font-size:17px;font-weight:600;background:color-mix(in srgb,var(--green) 20%,transparent);color:var(--t-green);transition:transform .12s}
+.tbtn.stop{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--t-red)}
+.tbtn:active{transform:scale(.95);opacity:.85}
+.or{margin:0 20px;font-size:13px;font-weight:600;color:var(--ink2)}
+
+/* circuit */
+.xrow .go{flex:none;height:34px;padding:0 14px;border-radius:999px;background:var(--tint);color:#fff;font-size:15px;font-weight:600;display:grid;place-items:center}
+.th.ci{background:color-mix(in srgb,var(--tint) 14%,transparent);color:var(--tint)}
+.xrow.cur{background:color-mix(in srgb,var(--tint) 10%,transparent)}
+.now .srow{padding:4px 0}
+.now .srow.hdr{padding:0}
+.now .actions{padding:8px 0 0}
 textarea.note{display:block;width:100%;border:0;background:none;resize:none;outline:none;font-size:16px;line-height:1.4;color:var(--ink)}
 textarea.note::placeholder{color:var(--ink3)}
 
@@ -226,13 +243,17 @@ select.in{text-align:right;text-align-last:right;color:var(--ink2)}
 .sheet:has(.sh-foot:not(:empty)) .sh-body{padding-bottom:24px}
 
 /* floating */
-#rest,#toast{position:fixed;left:50%;z-index:60;display:flex;align-items:center;gap:6px;border-radius:999px;background:var(--pill);color:#fff;font-weight:600;
+#rest,#run,#toast{position:fixed;left:50%;z-index:60;display:flex;align-items:center;gap:6px;border-radius:999px;background:var(--pill);color:#fff;font-weight:600;
   box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .25s}
-#rest{bottom:calc(max(12px,calc(env(safe-area-inset-bottom) - 8px)) + 76px);transform:translate(-50%,24px);padding:5px 5px 5px 16px;font-size:16px}
-#rest.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-#rest b{min-width:44px;font-variant-numeric:tabular-nums}
-#rest button{white-space:nowrap;height:36px;min-width:36px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:15px;font-weight:600;display:grid;place-items:center}
+#rest,#run{bottom:calc(max(12px,calc(env(safe-area-inset-bottom) - 8px)) + 76px);transform:translate(-50%,24px);padding:5px 5px 5px 16px;font-size:16px}
+/* no tab bar under the log and circuit sheets, so sit lower and leave their buttons free */
+body:has(.sheet.in:not(.under) .stack) :is(#rest,#run){bottom:calc(max(12px,env(safe-area-inset-bottom)))}
+#rest.show,#run.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#rest b,#run b{min-width:44px;font-variant-numeric:tabular-nums}
+#rest button,#run button{white-space:nowrap;height:36px;min-width:36px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:15px;font-weight:600;display:grid;place-items:center}
 #rest.over{background:var(--green)}
+#run span{max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#run button{background:var(--red)}
 #toast{z-index:70;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-16px);padding:10px 18px;font-size:15px}
 #toast.show{transform:translate(-50%,0);opacity:1}
 .loading{padding:120px 20px;text-align:center;color:var(--ink2)}
@@ -245,6 +266,7 @@ select.in{text-align:right;text-align-last:right;color:var(--ink2)}
 <nav class="tabbar" aria-label="Sections"></nav>
 <div id="scrim"></div>
 <div id="rest" role="timer" aria-live="off"></div>
+<div id="run" role="timer" aria-live="off"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="imp" accept=".json,application/json" hidden>
 <script>
@@ -276,6 +298,7 @@ const I={
   plus:sv('<path d="M12 5v14M5 12h14"/>',18,2.6), x:sv('<path d="M7 7l10 10M17 7L7 17"/>',14,2.8),
   check:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>',20,2.8), search:sv('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/>',18,2.3),
   repeat:sv('<path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5v1a5 5 0 0 1-5 5H4"/>',18,2.2),
+  loop:sv('<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.3 2.8v4.4h-4.4"/>',22,2.3), up:sv('<path d="M12 19V5.5M6 11l6-6 6 6"/>',15,2.6),
   more:`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg>`,
   grid:`<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.4"/><rect x="13" y="3" width="8" height="8" rx="2.4"/><rect x="3" y="13" width="8" height="8" rx="2.4"/><rect x="13" y="13" width="8" height="8" rx="2.4"/></svg>`,
   cal:sv('<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/>',24,2.1),
@@ -326,7 +349,8 @@ function defKind(e){
   return e.equipment==='body only'?'reps':'weight';
 }
 
-/* sets: {w: kg, r: reps, t: seconds, d: ticked} */
+/* sets: {w: kg, r: reps, t: seconds, d: ticked, skip: skipped in a circuit}
+   an entry with c (circuit id) belongs to a circuit; its set N is what was done in round N */
 const has=s=>!!(s&&(s.w>0||s.r>0||s.t>0));
 const score=(s,k)=>k==='weight'?(s.w||0):k==='reps'?(s.r||0):(s.t||0);
 function setTxt(s,k,short){
@@ -347,12 +371,35 @@ function placeholderSet(en,i,date){
 }
 const dayList=d=>S.days[d]||[];
 const started=d=>dayList(d).filter(en=>en.sets.some(has));
-const inDay=(id,d=sel)=>dayList(d).find(en=>en.ex===id);
-function addToDay(id,d=sel){
-  if(inDay(id,d))return false;
-  const e=ex(id),last=sessions(id,d)[0],kind=last?.en.kind||defKind(e);
-  const n=last?Math.min(8,last.en.sets.filter(has).length):kind==='time'?1:3;
-  (S.days[d]||=[]).push({id:uid(),ex:id,kind,sets:Array.from({length:n||1},()=>({}))});
+const inDay=(id,d=sel,c='')=>dayList(d).find(en=>en.ex===id&&(en.c||'')===c);
+const anyInDay=id=>inDay(id)||dayList(sel).find(en=>en.ex===id);
+const members=(c,d=sel)=>dayList(d).filter(en=>en.c===c);
+const filled=s=>has(s)||!!s?.skip;
+/* where a circuit is up to: the first round r with a member i that has nothing logged (ms must not be empty) */
+function step(ms){for(let r=0;;r++){const i=ms.findIndex(en=>!filled(en.sets[r]));if(i>=0)return{r,i}}}
+const FIELDS={weight:['w','r'],reps:['r'],time:['t']};
+const copySet=(p,k)=>Object.fromEntries(FIELDS[k].filter(f=>p?.[f]!=null).map(f=>[f,p[f]]));
+/* puts a set in the entry's next open slot; finishing a circuit round starts the rest timer */
+function record(en,date,s){
+  const ms=en.c&&members(en.c,date),r=ms&&step(ms).r,i=en.sets.findIndex(x=>!filled(x));
+  en.sets[i<0?en.sets.length:i]=s;save();
+  if(ms&&step(ms).r>r)startRest();
+  redraw();
+}
+function addToDay(id,d=sel,c=''){
+  if(inDay(id,d,c))return false;
+  const l=S.days[d]||=[];
+  let en=c&&l.find(x=>x.ex===id&&!x.c&&!x.sets.some(has));  // already on the list but not started: move it into the circuit
+  if(en)l.splice(l.indexOf(en),1);
+  else{
+    const last=sessions(id,d)[0],kind=last?.en.kind||defKind(ex(id)),n=last?Math.min(8,last.en.sets.filter(has).length):kind==='time'?1:3;
+    en={id:uid(),ex:id,kind,sets:Array.from({length:n||1},()=>({}))};
+  }
+  if(c){
+    const ms=members(c,d);en.c=c;
+    en.sets=Array.from({length:ms.length?step(ms).r:0},()=>({skip:1}));en.sets.push({});  // joining late: earlier rounds don't count
+    l.splice(ms.length?l.indexOf(ms.at(-1))+1:l.length,0,en);
+  }else l.push(en);
   save();refresh();return true;
 }
 
@@ -365,7 +412,8 @@ const demo=(e,cls='')=>`<button class="demo ${cls}" data-a="pause" aria-label="P
 let sel=todayIso(),tab='today';
 const nav=(title,right='')=>`<div class="nav"><span></span><b class="nav-t">${esc(title)}</b><div class="nav-r">${right}</div></div>`;
 const navState=p=>p.classList.toggle('scrolled',p.scrollTop>36);
-function refresh(){renderToday();if(tab==='hist')renderHist()}
+function refresh(){renderToday();if(tab==='hist')renderHist();[...stack].forEach(s=>s.draw?.())}
+function redraw(){refresh();[...stack].forEach(s=>s.en&&drawLog(s))}
 
 /* ---------- Today ---------- */
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -380,36 +428,51 @@ function weekHTML(){
   return `<div class="week"><div class="wk-h"><button class="circ sm" data-a="wk" data-d="-7" aria-label="Previous week">${I.chevL}</button><b>${fMonth.format(s)}</b><button class="circ sm" data-a="wk" data-d="7" aria-label="Next week">${I.chevR}</button></div>
   <div class="wk-d">${days.map(d=>{const k=iso(d);return `<button class="dy${k===t?' today':''}${k===sel?' sel':''}${started(k).length?' has':''}" data-a="day" data-d="${k}" aria-label="${fLong.format(d)}"><small>${fNarrow.format(d)}</small><span>${d.getDate()}</span><i></i></button>`}).join('')}</div></div>`;
 }
-function cardHTML(en){
+function cardHTML(en,cls='',extra=''){
   const e=ex(en.ex),ls=en.sets.filter(has),best=bestBefore(en.ex,en.kind,sel);
   const pills=ls.map(s=>`<i${isPR(s,en.kind,best)?' class="pr"':''}>${setTxt(s,en.kind,1)}</i>`).join('');
   const sub=[groupLabel(e),ls.length?`${ls.length} set${ls.length>1?'s':''}`:'Not started'].filter(Boolean).join(' · ');
-  return `<button class="xrow" data-a="log" data-en="${en.id}">${thumb(e)}<span class="xm"><b>${esc(e.name)}</b><small>${sub}</small>${pills?`<span class="pills">${pills}</span>`:''}</span>${I.chev}</button>`;
+  const body=`${thumb(e)}<span class="xm"><b>${esc(e.name)}</b><small>${sub}</small>${pills?`<span class="pills">${pills}</span>`:''}</span>`;
+  return extra?`<div class="xrow ${cls}" role="button" tabindex="0" data-a="log" data-en="${en.id}">${body}${extra}</div>`
+    :`<button class="xrow ${cls}" data-a="log" data-en="${en.id}">${body}${I.chev}</button>`;
+}
+function circuitCard(c){
+  const ms=members(c),{r,i}=step(ms),fresh=!r&&!i;
+  const sub=fresh?`${ms.length} exercise${ms.length>1?'s':''} back to back`:`Round ${r+1} · next: ${ex(ms[i].ex).name}`;
+  return `<div class="group"><button class="xrow" data-a="circuit" data-c="${esc(c)}"><span class="th ci">${I.loop}</span><span class="xm"><b>Circuit</b><small>${esc(sub)}</small></span><span class="go">${fresh?'Start':'Continue'}</span></button>${ms.map(en=>cardHTML(en)).join('')}</div>`;
+}
+function listHTML(list){
+  let h='',plain='';const seen=new Set(),flush=()=>{if(plain)h+=`<div class="group">${plain}</div>`;plain=''};
+  for(const en of list){
+    if(!en.c)plain+=cardHTML(en);
+    else if(!seen.has(en.c)){seen.add(en.c);flush();h+=circuitCard(en.c)}
+  }
+  flush();return h;
 }
 function renderToday(){
   const p=$('#p-today'),t=todayIso(),list=dayList(sel),st=started(sel),title=dayWord(sel);
   let sets=0,vol=0,time=0;
   for(const en of st)for(const s of en.sets)if(has(s)){sets++;if(en.kind==='weight')vol+=(s.w||0)*(s.r||0);if(en.kind==='time')time+=s.t||0}
   const past=Object.keys(S.days).some(d=>d!==sel&&started(d).length);
-  const add=`<button class="btn primary" data-a="pick">${I.plus}Add Exercise</button>`,
+  const add=`<button class="btn primary" data-a="pick">${I.plus}Add Exercise</button><button class="btn plain" data-a="newcircuit">${I.loop}New Circuit</button>`,
         rep=past?`<button class="btn plain" data-a="repeat">${I.repeat}Repeat a Past Workout</button>`:'';
   p.innerHTML=`<div class="wrap">${nav(title,(sel!==t?'<button class="pillbtn" data-a="gotoday">Today</button>':'')+`<button class="circ" data-a="pick" aria-label="Add exercise">${I.plus}</button>`)}
   <header class="lt"><p class="eyebrow">${fLong.format(fromIso(sel))}</p><h1>${esc(title)}</h1></header>
   ${hintHTML()}${weekHTML()}
   ${st.length?`<div class="stats"><div><small>Exercises</small><b>${st.length}</b></div><div><small>Sets</small><b>${sets}</b></div>${vol||!time?`<div><small>Volume</small><b>${Math.round(vol).toLocaleString()}<span>kg</span></b></div>`:`<div><small>Time</small><b>${Math.round(time/60)}<span>min</span></b></div>`}</div>`:''}
-  ${list.length?`<h2 class="sec">Workout</h2><div class="group">${list.map(cardHTML).join('')}</div><div class="actions">${add}${rep}</div>`
+  ${list.length?`<h2 class="sec">Workout</h2>${listHTML(list)}<div class="actions">${add}${rep}</div>`
     :`<div class="empty" style="padding-top:8px"><b>${sel>t?'Plan this workout':'No exercises yet'}</b><p>Pick exercises from the library, then log your sets as you go.</p></div><div class="actions" style="padding-top:16px">${add}${rep}</div>`}</div>`;
   navState(p);
 }
 
 /* ---------- Library (tab + picker) ---------- */
-function mountLib(root,pick){
-  root.setAttribute('data-lib','');root._st={q:'',g:'All',pick};
+function mountLib(root,pick,c=''){
+  root.setAttribute('data-lib','');root._st={q:'',g:'All',pick,c};
   root.innerHTML=`<label class="search">${I.search}<input type="search" data-f="q" placeholder="Search ${BY.size} exercises" autocomplete="off" autocorrect="off" enterkeyhint="search"></label><div class="chips"></div><div class="lib-list"></div>`;
   drawLib(root);
 }
-function libRow(e,pick){
-  const on=pick&&inDay(e.id);
+function libRow(e,pick,c){
+  const on=pick&&inDay(e.id,sel,c);
   return `<div class="xrow" role="button" tabindex="0" data-a="detail" data-id="${esc(e.id)}">${thumb(e)}<span class="xm"><b>${esc(e.name)}</b><small>${esc(subLabel(e))}</small></span>${pick?`<button class="add${on?' on':''}" data-a="quick" data-id="${esc(e.id)}" aria-label="${on?'Remove from':'Add to'} workout">${on?I.check:I.plus}</button>`:I.chev}</div>`;
 }
 function drawLib(root){
@@ -421,7 +484,7 @@ function drawLib(root){
   const res=[...BY.values()].filter(ok),byName=(a,b)=>a.name.localeCompare(b.name);
   const mine=res.filter(e=>e.custom).sort(byName),pop=res.filter(e=>POP.has(e.id)).sort((a,b)=>POP.get(a.id)-POP.get(b.id)),
         rest=res.filter(e=>!e.custom&&!POP.has(e.id)).sort(byName);
-  const sec=(t,arr)=>arr.length?`<h2 class="sec">${t}<em>${arr.length}</em></h2><div class="group">${arr.map(e=>libRow(e,st.pick)).join('')}</div>`:'';
+  const sec=(t,arr)=>arr.length?`<h2 class="sec">${t}<em>${arr.length}</em></h2><div class="group">${arr.map(e=>libRow(e,st.pick,st.c)).join('')}</div>`:'';
   $('.lib-list',root).innerHTML=res.length
     ?sec('My exercises',mine)+sec(filtered?'Popular':'Popular, with trainer notes',pop)+sec(filtered?'More':'All exercises',rest)
     :`<div class="empty"><b>No matches</b><p>Try another word, or add it as your own exercise.</p>${st.q.trim()?`<button class="btn plain" data-a="createq">${I.plus}Create “${esc(st.q.trim())}”</button>`:''}</div>`;
@@ -432,7 +495,7 @@ function renderLib(){
   mountLib($('.lib',p),false);
 }
 const redrawLibs=()=>$$('[data-lib]').forEach(drawLib);
-function markAdded(id){$$(`.add[data-id="${CSS.escape(id)}"]`).forEach(b=>{const on=!!inDay(id);b.classList.toggle('on',on);b.innerHTML=on?I.check:I.plus})}
+function markAdded(id){$$(`.add[data-id="${CSS.escape(id)}"]`).forEach(b=>{const on=!!inDay(id,sel,b.closest('[data-lib]')._st.c);b.classList.toggle('on',on);b.innerHTML=on?I.check:I.plus})}
 
 /* ---------- History ---------- */
 function renderHist(){
@@ -492,12 +555,13 @@ function drag(sh){
 const shOf=t=>t.closest('.sheet')?._sh;
 
 /* picker */
-function openPicker(){
-  const sh=sheet({title:`Add to ${dayWord(sel)}`,right:'<button class="txt b" data-a="close">Done</button>'});
-  mountLib(sh.body,true);
+function openPicker(c=''){
+  const sh=sheet({title:c?'Add to Circuit':`Add to ${dayWord(sel)}`,right:'<button class="txt b" data-a="close">Done</button>'});
+  if(c)sh.body.innerHTML='<p class="fn" style="margin:0 20px 14px">Tap + in the order you do them. One round is every exercise once.</p><div></div>';
+  mountLib(c?sh.body.lastElementChild:sh.body,true,c);
 }
 /* exercise detail */
-function openDetail(id,from){const sh=sheet({foot:from!=='log'});sh.id=id;drawDetail(sh)}
+function openDetail(id,from,c=''){const sh=sheet({foot:from!=='log'});sh.id=id;sh.c=c;drawDetail(sh)}
 function drawDetail(sh){
   const e=ex(sh.id),c=COACH[e.id]||{},ss=sessions(e.id),k=ss[0]?.en.kind;
   let pb=null;for(const {d,en} of ss)if(en.kind===k)for(const s of en.sets)if(has(s)&&(!pb||score(s,k)>score(pb.s,k)))pb={s,d};
@@ -514,32 +578,39 @@ function drawDetail(sh){
   ${ss.length?`<div class="card hist">${pb?`<div class="pb"><small>Best</small><b>${setTxt(pb.s,k)}</b><small>${fmtShort(pb.d)}</small></div>`:''}${ss.slice(0,6).map(({d,en})=>`<div class="hr"><span>${fmtShort(d)}</span><span>${en.sets.filter(has).map(s=>setTxt(s,en.kind,1)).join(' · ')}</span></div>`).join('')}</div>`
     :'<p class="none">No sessions yet. Your sets will show up here.</p>'}
   ${e.custom?`<div class="pad-b"><button class="btn plain" data-a="editex" data-id="${esc(e.id)}">Edit Exercise</button></div>`:''}`;
-  if(sh.foot)sh.foot.innerHTML=inDay(e.id)
+  if(sh.foot)sh.foot.innerHTML=sh.c
+    ?(inDay(e.id,sel,sh.c)?`<button class="btn plain" data-a="close">${I.check}In the circuit</button>`:`<button class="btn primary" data-a="dadd" data-id="${esc(e.id)}">${I.plus}Add to Circuit</button>`)
+    :anyInDay(e.id)
     ?`<button class="btn plain" data-a="dlog" data-id="${esc(e.id)}">${I.check}In ${esc(dayWord(sel))}’s workout · Log sets</button>`
     :`<button class="btn primary" data-a="dadd" data-id="${esc(e.id)}">${I.plus}Add to ${esc(dayWord(sel))}</button>`;
 }
 /* logging sets */
 const entryOf=sh=>dayList(sh.date).find(x=>x.id===sh.en);
 function openLog(id,date=sel){const sh=sheet({right:'<button class="txt b" data-a="close">Done</button>'});sh.en=id;sh.date=date;drawLog(sh)}
-function setRow(en,s,i,date,best){
-  const k=en.kind,p=placeholderSet(en,i,date)||{},pr=isPR(s,k,best);
+function setInputs(en,s,i,date){
+  const k=en.kind,p=placeholderSet(en,i,date)||{};
   const inp=(f,v,ph,mode,lab)=>`<input data-f="${f}" inputmode="${mode}" enterkeyhint="done" autocomplete="off" value="${v??''}" placeholder="${ph??'–'}" aria-label="Set ${i+1} ${lab}">`;
-  const f=k==='weight'?inp('w',s.w>0?n2(s.w):'',p.w>0?n2(p.w):'–','decimal','kilograms')+inp('r',s.r,p.r,'numeric','reps')
+  return k==='weight'?inp('w',s.w>0?n2(s.w):'',p.w>0?n2(p.w):'–','decimal','kilograms')+inp('r',s.r,p.r,'numeric','reps')
     :k==='reps'?inp('r',s.r,p.r,'numeric','reps')
     :inp('m',s.t?Math.floor(s.t/60):'',p.t?Math.floor(p.t/60):'–','numeric','minutes')+inp('s',s.t?s.t%60:'',p.t?p.t%60:'–','numeric','seconds');
+}
+const COLS={weight:['kg','Reps'],reps:['Reps'],time:['Min','Sec']};
+const segHTML=k=>`<div class="seg">${KINDS.map(([v,l])=>`<button class="${v===k?'on':''}" data-a="kind" data-k="${v}">${l}</button>`).join('')}</div>`;
+function setRow(en,s,i,date,best){
+  const f=setInputs(en,s,i,date),pr=isPR(s,en.kind,best);
   return `<div class="srow${s.d?' done':''}" data-i="${i}"><span class="sn${pr?' pr':''}">${pr?'PR':i+1}</span>${f}<button class="ck" data-a="check" aria-label="Set ${i+1} done">${I.check}</button><button class="del" data-a="delset" aria-label="Delete set ${i+1}">${I.x}</button></div>`;
 }
 function drawLog(sh){
   const en=entryOf(sh);if(!en)return closeSheet(sh);
   const e=ex(en.ex),k=en.kind,last=sessions(en.ex,sh.date)[0],best=bestBefore(en.ex,k,sh.date);
-  const cols={weight:['kg','Reps'],reps:['Reps'],time:['Min','Sec']}[k];
   sh.body.innerHTML=`<div class="stack">
   <div class="lg-top">${demo(e,'sm')}<div><h2>${esc(e.name)}</h2><p>${esc(musclesLine(e))}</p><button class="link" data-a="detail" data-id="${esc(e.id)}" data-from="log">Form &amp; tips ›</button></div></div>
   <div class="card prev">${last?`<small>Last time · ${fmtShort(last.d)}</small><b>${last.en.sets.filter(has).map(s=>setTxt(s,last.en.kind)).join('  ·  ')}</b>`
     :'<small>First time</small><b>Log a baseline you can beat next time.</b>'}</div>
-  <div class="seg">${KINDS.map(([v,l])=>`<button class="${v===k?'on':''}" data-a="kind" data-k="${v}">${l}</button>`).join('')}</div>
+  ${segHTML(k)}
+  ${k==='time'?timerHTML(en)+'<p class="or">Or type the time in</p>':''}
   <div class="card sets" style="padding:6px 0;--cols:${k==='reps'?'30px 1fr 44px 28px':'30px 1fr 1fr 44px 28px'}">
-    <div class="srow hdr"><span>Set</span>${cols.map(c=>`<span>${c}</span>`).join('')}<span></span><span></span></div>
+    <div class="srow hdr"><span>Set</span>${COLS[k].map(c=>`<span>${c}</span>`).join('')}<span></span><span></span></div>
     ${en.sets.map((s,i)=>setRow(en,s,i,sh.date,best)).join('')}
     <button class="addset" data-a="addset">${I.plus}Add Set</button>
   </div>
@@ -549,6 +620,24 @@ function drawLog(sh){
 function markPR(sh,en){
   const best=bestBefore(en.ex,en.kind,sh.date);
   $$('.srow[data-i]',sh.body).forEach(r=>{const i=+r.dataset.i,pr=isPR(en.sets[i],en.kind,best),sn=$('.sn',r);sn.classList.toggle('pr',pr);sn.textContent=pr?'PR':i+1});
+}
+/* circuit: one exercise at a time, round after round */
+function openCircuit(c){const sh=sheet({title:'Circuit',right:'<button class="txt b" data-a="close">Done</button>'});sh.c=c;sh.draw=()=>drawCircuit(sh);sh.draw()}
+function current(c){const ms=members(c);if(!ms.length)return null;const {r,i}=step(ms);return{ms,r,i,en:ms[i]}}
+function drawCircuit(sh){
+  const q=current(sh.c);if(!q)return closeSheet(sh);
+  const {ms,r,i,en}=q,e=ex(en.ex),k=en.kind,next=ms.slice(i+1).find(m=>!filled(m.sets[r]));
+  sh.body.innerHTML=`<header class="lt"><p class="eyebrow">Exercise ${i+1} of ${ms.length}</p><h1>Round ${r+1}</h1></header>
+  <div class="stack now">
+  <div class="lg-top">${demo(e,'sm')}<div><h2>${esc(e.name)}</h2><p>${esc(musclesLine(e))}</p><button class="link" data-a="detail" data-id="${esc(e.id)}" data-from="log">Form &amp; tips ›</button></div></div>
+  ${run?.en===en.id&&k==='time'?timerHTML(en):`${segHTML(k)}
+  ${k==='time'?timerHTML(en)+'<p class="or">Or type the time in</p>':''}
+  <div class="card" style="--cols:${k==='reps'?'1fr':'1fr 1fr'}"><div class="srow hdr">${COLS[k].map(c=>`<span>${c}</span>`).join('')}</div><div class="srow" data-now>${setInputs(en,{},r,sel)}</div>
+  <div class="actions"><button class="btn primary" data-a="cnext">${next?`Next: ${esc(ex(next.ex).name)}`:`Finish Round ${r+1}`}</button><button class="txt" data-a="cskip">Skip this one</button></div></div>`}
+  </div>
+  <h3 class="sec">In this circuit</h3>
+  <div class="group">${ms.map((m,j)=>cardHTML(m,j===i?'cur':'',j?`<button class="circ sm" data-a="cup" data-en="${m.id}" aria-label="Move ${esc(ex(m.ex).name)} up">${I.up}</button>`:I.chev)).join('')}<button class="row tint" data-a="cadd">${I.plus}<span>Add Exercise</span></button></div>
+  <p class="fn">Tap an exercise to fix its numbers or remove it.</p>`;
 }
 /* repeat */
 function openRepeat(){
@@ -560,7 +649,7 @@ function openRepeat(){
 function openCustom(id,o={}){
   const c=id?S.custom.find(x=>x.id===id):{name:o.name||'',group:'Chest',log:'weight',notes:''};
   const sh=sheet({title:id?'Edit Exercise':'New Exercise',left:'<button class="txt" data-a="close">Cancel</button>',right:'<button class="txt b" data-a="savecustom">Save</button>'});
-  sh.cid=id;sh.add=o.add;
+  sh.cid=id;sh.add=o.add;sh.c=o.c;
   sh.body.innerHTML=`<div class="group form"><label class="row"><input class="in" name="name" placeholder="Exercise name" value="${esc(c.name)}" autocomplete="off"></label></div>
   <div class="group form"><label class="row"><span>Muscle group</span><select class="in" name="group">${[...GROUPS,'Full body','Other'].map(g=>`<option${g===c.group?' selected':''}>${g}</option>`).join('')}</select></label></div>
   <h3 class="sec">Log it as</h3>
@@ -574,7 +663,7 @@ function saveCustom(sh){
   const c={id:sh.cid||'c_'+uid(),name,group:$('[name=group]',b).value,log:$('.seg .on',b)?.dataset.v||'weight',notes:$('[name=notes]',b).value.trim()};
   const i=S.custom.findIndex(x=>x.id===c.id);if(i<0)S.custom.push(c);else S.custom[i]=c;
   addCustom(c);save();closeSheet(sh);
-  if(sh.add)addToDay(c.id);
+  if(sh.add)addToDay(c.id,sel,sh.c);
   redrawLibs();refresh();stack.forEach(s=>s.id===c.id&&drawDetail(s));
   toast(sh.cid?'Saved':sh.add?`Added ${name}`:'Exercise created');
 }
@@ -588,7 +677,7 @@ function openSettings(){
   <div class="group"><button class="row tint" data-a="export">${I.out}<span>Export Backup</span></button><button class="row tint" data-a="import">${I.inn}<span>Import Backup</span></button></div>
   <p class="fn">Your workouts are stored only on this phone. Export a backup now and then and keep it in Files or iCloud Drive.</p>
   <h3 class="sec">About</h3>
-  <div class="card"><p style="margin:0;font-size:15px;line-height:1.45;color:var(--ink2)">Spotter 1.0 · Exercise demos and instructions come from <b>free-exercise-db</b> (public domain). Trainer notes cover ${POP.size} common exercises.</p></div>`;
+  <div class="card"><p style="margin:0;font-size:15px;line-height:1.45;color:var(--ink2)">Spotter 1.1 · Exercise demos and instructions come from <b>free-exercise-db</b> (public domain). Trainer notes cover ${POP.size} common exercises.</p></div>`;
 }
 async function exportData(){
   const name=`spotter-backup-${todayIso()}.json`,blob=new Blob([JSON.stringify({app:'spotter',exported:new Date().toISOString(),...S})],{type:'application/json'});
@@ -614,6 +703,7 @@ function sound(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)
 function beep(){if(!ac)return;[0,.28].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.frequency.value=880;
   g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.35,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+.2);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.22)})}
 function startRest(){
+  if(run)return;
   restEnd=Date.now()+S.rest*1000;const r=$('#rest');
   r.className='show';r.innerHTML=`${I.timer}<span>Rest</span><b></b><button data-a="restadd">+30s</button><button data-a="restx" aria-label="Skip rest">${I.x}</button>`;
   clearInterval(restIv);restIv=setInterval(tickRest,250);tickRest();
@@ -621,8 +711,40 @@ function startRest(){
 function tickRest(){
   const r=$('#rest'),left=Math.ceil((restEnd-Date.now())/1000);
   if(left>0){$('b',r).textContent=mmss(left);return}
-  clearInterval(restIv);beep();r.className='show over';r.innerHTML=`${I.check}<span style="padding-right:12px">Rest over · next set</span>`;
+  clearInterval(restIv);restEnd=0;beep();r.className='show over';r.innerHTML=`${I.check}<span style="padding-right:12px">Rest over · next set</span>`;
   setTimeout(()=>{if(restEnd<=Date.now())r.className=''},3000);
+}
+
+/* ---------- set timer ----------
+   Only the start time is kept (and saved), so it stays right through a locked screen or an app restart. */
+const RUN='spotter.run';
+let run=null,runIv=0,wake=null;  // run: {en: entry id, date, t0: ms}
+const elapsed=()=>Math.max(0,Math.floor((Date.now()-run.t0)/1000));
+const runEntry=()=>run&&dayList(run.date).find(x=>x.id===run.en);
+function timerHTML(en){
+  const on=run?.en===en.id,i=en.sets.findIndex(s=>!filled(s)),n=(i<0?en.sets.length:i)+1;
+  return `<div class="card timer"><div><small>${en.c?'Round':'Set'} ${n}</small><b class="clock" role="timer" data-en="${en.id}">${mmss(on?elapsed():0)}</b>${on?'<button class="link" data-a="timerx">Cancel</button>':''}</div><button class="tbtn${on?' stop':''}" data-a="timer" data-en="${en.id}">${on?'Stop':'Start'}</button></div>`;
+}
+function keepAwake(){navigator.wakeLock?.request('screen').then(l=>{if(run)wake=l;else l.release()}).catch(()=>{})}
+function setRun(v){
+  run=v;clearInterval(runIv);
+  if(run){
+    try{localStorage.setItem(RUN,JSON.stringify(run))}catch{}
+    $('#run').innerHTML=`${I.timer}<span>${esc(ex(runEntry()?.ex).name)}</span><b></b><button data-a="timerstop">Stop</button>`;
+    runIv=setInterval(tickRun,200);keepAwake();tickRun();
+  }else{localStorage.removeItem(RUN);$('#run').className='';wake?.release();wake=null}
+}
+function tickRun(){
+  if(!runEntry()){setRun(null);return}
+  if(elapsed()>6*3600){setRun(null);redraw();toast('Timer was left running, so it was cancelled');return}
+  const t=mmss(elapsed()),c=stack.at(-1)?.el.querySelector(`.clock[data-en="${run.en}"]`);
+  if(c)c.textContent=t;
+  $('#run b').textContent=t;$('#run').className=c?'':'show';  // the floating pill takes over when the clock isn't on screen
+}
+function stopRun(){
+  const en=runEntry(),t=run&&elapsed(),date=run?.date;setRun(null);
+  if(!en||!t){redraw();return}
+  en.kind='time';record(en,date,{t,d:true});toast(`${ex(en.ex).name}: ${fmtT(t)} saved`);
 }
 
 /* ---------- toast ---------- */
@@ -642,27 +764,27 @@ const A={
   gotoday:()=>{sel=todayIso();renderToday()},
   wk:t=>{sel=iso(addDays(fromIso(sel),+t.dataset.d));renderToday()},
   day:t=>{sel=t.dataset.d;renderToday()},
-  pick:openPicker, repeat:openRepeat, settings:openSettings, newex:()=>openCustom(),
+  pick:()=>openPicker(), newcircuit:()=>openPicker(uid()), circuit:t=>openCircuit(t.dataset.c), repeat:openRepeat, settings:openSettings, newex:()=>openCustom(),
   log:t=>openLog(t.dataset.en),
-  detail:t=>openDetail(t.dataset.id,t.dataset.from),
+  detail:t=>openDetail(t.dataset.id,t.dataset.from,t.closest('[data-lib]')?._st.c),
   pause:t=>t.classList.toggle('paused'),
   chip:t=>{const r=t.closest('[data-lib]');r._st.g=t.dataset.g;drawLib(r);r.closest('.page,.sh-body')?.scrollTo({top:0})},
-  createq:t=>{const r=t.closest('[data-lib]');openCustom(null,{name:r._st.q.trim(),add:r._st.pick})},
+  createq:t=>{const r=t.closest('[data-lib]');openCustom(null,{name:r._st.q.trim(),add:r._st.pick,c:r._st.c})},
   quick:t=>{
-    const id=t.dataset.id,en=inDay(id);
-    if(!en){addToDay(id);toast(`Added ${ex(id).name}`)}
+    const id=t.dataset.id,c=t.closest('[data-lib]')._st.c,en=inDay(id,sel,c);
+    if(!en){addToDay(id,sel,c);toast(`Added ${ex(id).name}`)}
     else if(!en.sets.some(has)){const l=dayList(sel);l.splice(l.indexOf(en),1);if(!l.length)delete S.days[sel];save();refresh()}
     else toast('Already logged, open it from Today');
     markAdded(id);
   },
-  dadd:t=>{const id=t.dataset.id;addToDay(id);toast(`Added to ${dayWord(sel)}`);markAdded(id);drawDetail(shOf(t))},
-  dlog:t=>{const en=inDay(t.dataset.id);if(en)openLog(en.id)},
+  dadd:t=>{const id=t.dataset.id,c=shOf(t).c;addToDay(id,sel,c);toast(`Added to ${c?'circuit':dayWord(sel)}`);markAdded(id);drawDetail(shOf(t))},
+  dlog:t=>{const en=anyInDay(t.dataset.id);if(en)openLog(en.id)},
   editex:t=>openCustom(t.dataset.id),
   savecustom:t=>saveCustom(shOf(t)),
   segpick:t=>{$$('button',t.parentNode).forEach(b=>b.classList.toggle('on',b===t))},
   hday:t=>{sel=t.dataset.d;showTab('today');renderToday();$('#p-today').scrollTop=0},
-  dorepeat:t=>{const sh=shOf(t);let n=0;for(const en of started(t.dataset.d))if(addToDay(en.ex))n++;closeSheet(sh);toast(n?`Added ${n} exercise${n>1?'s':''}`:'Already in this workout')},
-  kind:t=>{const sh=shOf(t),en=entryOf(sh);en.kind=t.dataset.k;save();drawLog(sh);refresh()},
+  dorepeat:t=>{const sh=shOf(t);let n=0;for(const en of started(t.dataset.d))if(addToDay(en.ex,sel,en.c))n++;closeSheet(sh);toast(n?`Added ${n} exercise${n>1?'s':''}`:'Already in this workout')},
+  kind:t=>{const sh=shOf(t),en=sh.en?entryOf(sh):current(sh.c).en;en.kind=t.dataset.k;save();redraw()},
   addset:t=>{const sh=shOf(t),en=entryOf(sh);en.sets.push({});save();drawLog(sh)},
   delset:t=>{const sh=shOf(t),en=entryOf(sh);en.sets.splice(+t.closest('.srow').dataset.i,1);save();drawLog(sh);refresh()},
   check:t=>{
@@ -670,8 +792,7 @@ const A={
     if(!has(s)){
       const p=placeholderSet(en,i,sh.date);
       if(!has(p)){$('input',row).focus();return}
-      const f=en.kind==='weight'?['w','r']:en.kind==='reps'?['r']:['t'];
-      f.forEach(x=>{if(p[x]!=null)s[x]=p[x]});
+      Object.assign(s,copySet(p,en.kind));
     }
     s.d=!s.d;save();drawLog(sh);refresh();
     if(s.d&&en.kind!=='time'){sound();startRest()}
@@ -681,9 +802,27 @@ const A={
     if(n&&!confirm(`Remove ${ex(en.ex).name} and its ${n} logged set${n>1?'s':''}?`))return;
     l.splice(l.indexOf(en),1);if(!l.length)delete S.days[sh.date];save();closeSheet(sh);refresh();toast('Removed');
   },
+  timer:t=>{
+    const sh=shOf(t),id=t.dataset.en,same=run?.en===id;
+    if(run)stopRun();
+    if(!same){sound();A.restx();setRun({en:id,date:sh.date||sel,t0:Date.now()});redraw()}
+  },
+  timerstop:()=>stopRun(),
+  timerx:()=>{setRun(null);redraw()},
+  cnext:t=>{
+    const sh=shOf(t),{en,r}=current(sh.c),row=$('[data-now]',sh.body),v=f=>num($(`[data-f=${f}]`,row)),s=copySet(placeholderSet(en,r,sel),en.kind);
+    if(v('w'))s.w=v('w');
+    if(v('r'))s.r=Math.round(v('r'));
+    if(v('m')||v('s'))s.t=Math.round(v('m')*60+v('s'));
+    if(!s.r&&!s.t){$$('input',row).find(i=>!i.value)?.focus();return}
+    sound();record(en,sel,{...s,d:true});sh.body.scrollTop=0;
+  },
+  cskip:t=>{const sh=shOf(t);record(current(sh.c).en,sel,{skip:1});sh.body.scrollTop=0},
+  cadd:t=>openPicker(shOf(t).c),
+  cup:t=>{const l=dayList(sel),ms=members(shOf(t).c),j=ms.findIndex(m=>m.id===t.dataset.en),a=l.indexOf(ms[j]),b=l.indexOf(ms[j-1]);[l[a],l[b]]=[l[b],l[a]];save();refresh()},
   restset:t=>{S.rest=+t.dataset.s;save();$$('button',t.parentNode).forEach(b=>b.classList.toggle('on',b===t))},
   restadd:()=>{restEnd+=30000;tickRest()},
-  restx:()=>{clearInterval(restIv);$('#rest').className=''},
+  restx:()=>{clearInterval(restIv);restEnd=0;$('#rest').className=''},
   export:exportData, import:()=>$('#imp').click(),
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a]){A[t.dataset.a](t,e)}});
@@ -694,13 +833,13 @@ document.addEventListener('keydown',e=>{
 });
 $('#scrim').addEventListener('click',()=>closeSheet());
 let qT;
+const num=el=>{const v=parseFloat(String(el?.value??'').replace(',','.'));return isFinite(v)&&v>0?v:0};
 document.addEventListener('input',e=>{
   const t=e.target,f=t.dataset.f;if(!f)return;
   if(f==='q'){const r=t.closest('[data-lib]');r._st.q=t.value;clearTimeout(qT);qT=setTimeout(()=>drawLib(r),120);return}
   const sh=shOf(t),en=sh&&entryOf(sh);if(!en)return;
   if(f==='note'){en.note=t.value;save();return}
   const row=t.closest('.srow'),s=en.sets[+row.dataset.i];
-  const num=el=>{const v=parseFloat(String(el?.value??'').replace(',','.'));return isFinite(v)&&v>0?v:0};
   if(f==='w'||f==='r'){const v=num(t);if(v)s[f]=f==='r'?Math.round(v):v;else delete s[f]}
   else{const tt=Math.round(num($('[data-f=m]',row))*60+num($('[data-f=s]',row)));if(tt)s.t=tt;else delete s.t}
   save();markPR(sh,en);refresh();
@@ -710,6 +849,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden)return;
   const t=todayIso();if(sel<t&&sel===iso(addDays(new Date(),-1))&&!stack.length){sel=t;refresh()}
   if(restEnd)tickRest();
+  if(run){keepAwake();tickRun()}
 });
 
 /* ---------- boot ---------- */
@@ -722,6 +862,7 @@ $('.tabbar').innerHTML=[['today','Today',db(26)],['lib','Exercises',I.grid],['hi
     Object.entries(c).forEach(([k,v],i)=>{const e=BY.get(k);if(!e)return;POP.set(k,i);if(v.name){e.alt=e.name;e.name=v.name}});
   }catch{$('#p-today').innerHTML='<div class="empty" style="padding-top:120px"><b>Couldn’t load exercises</b><p>Check your connection, then reopen the app.</p></div>';return}
   S.custom.forEach(addCustom);
+  try{setRun(JSON.parse(localStorage.getItem(RUN)))}catch{}
   renderToday();renderLib();
   navigator.storage?.persist?.();
 })();
