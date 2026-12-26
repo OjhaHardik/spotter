@@ -2,6 +2,10 @@
 
 A home-screen web app (PWA). Pick exercises, watch the demo loop, read where each one hits and what people get wrong, and log weight × reps, reps only, or time (with a start/stop timer or typed in). Group exercises into a circuit to do them back to back, round after round. You don't need a Mac or the App Store.
 
+- **Something to beat:** every exercise shows a target based on last week's best set (one more rep up to 12, then more weight).
+- **Progress tab:** this week's best set against last week's for each exercise, with a graph of the last 12 sessions when you tap one. Past workouts are there too.
+- **Calories:** an estimate per exercise from your body weight (Settings → Body weight), using the [2024 Adult Compendium of Physical Activities](https://pacompendium.com). Good for comparing workouts, not for planning what you eat.
+
 ## Put it on your iPhone (one time)
 
 The app needs an `https://` address. GitHub Pages is free:
