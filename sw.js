@@ -2,7 +2,7 @@
 // index.html looks for new versions (checkUpdate) and refreshes this cache; you don't need to edit this file to release.
 // Exercise photos are cached the first time you see them.
 const APP = 'spotter-app-v2', IMGS = 'spotter-img', OLD = 'spotter-app-v1';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'data/exercises.json', 'data/coach.json', 'icons/icon-180.png', 'icons/icon-192.png'];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'data/exercises.json', 'data/coach.json', 'data/foods.json', 'icons/icon-180.png', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'no-cache' })))));

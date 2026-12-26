@@ -4,6 +4,8 @@ A home-screen web app (PWA). Pick exercises, watch the demo loop, read where eac
 
 - **Something to beat:** every exercise shows a target based on last week's best set (one more rep up to 12, then more weight).
 - **Progress tab:** this week's best set against last week's for each exercise, with a graph of the last 12 sessions when you tap one. Past workouts are there too.
+- **Food:** 227 mostly Indian foods in home portions (roti, katori, glass, piece). Type it the way you'd say it, like "4 eggs, 2 roti, mix veg 1 bowl". Shows protein and calories against a daily target for your goal.
+- **Body:** weekly weigh-ins become a trend with advice, including a warning if your lifts drop along with your weight. Sets per muscle are counted against about 10 a week.
 - **Calories:** an estimate per exercise from your body weight (Settings → Body weight), using the [2024 Adult Compendium of Physical Activities](https://pacompendium.com). Good for comparing workouts, not for planning what you eat.
 
 ## Put it on your iPhone (one time)
@@ -38,6 +40,7 @@ Workouts are saved only on the phone (no account, no server), and Spotter remind
 |---|---|
 | `index.html` | The whole app |
 | `data/coach.json` | Trainer notes: display name, where it hits, tips and common mistakes. Add more entries by exercise id |
+| `data/foods.json` | Foods, one row each: id, name, other names, unit, grams, group number, diet (v veg, e egg, n non-veg), kcal, protein, carbs, fat. Worked out from the Indian Food Composition Tables 2017 and USDA data, checked against the [Indian Nutrient Databank](https://pmc.ncbi.nlm.nih.gov/articles/PMC11277795) (CC BY) |
 | `data/exercises.json` | 897 exercises with photos and steps from [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (public domain) |
 | `sw.js` | Offline support. Photos are cached the first time you view them |
 
