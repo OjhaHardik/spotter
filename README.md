@@ -14,11 +14,17 @@ Log workouts in the home-screen app, not in a Safari tab: each keeps its own dat
 
 ## Updating
 
-Change files → Commit → Push in GitHub Desktop. The app downloads the update in the background and shows it the next time you open it.
+**Never delete the app to update it. Deleting it from the Home Screen deletes its workouts.**
+
+To release: change files, raise `VERSION` in `index.html`, Commit → Push in GitHub Desktop, and wait about a minute. That updates everyone; there is nothing to send out.
+
+On each phone, Spotter looks for a new version when it's opened (at most every 10 minutes) and shows **New version ready · Update** on Today. **Settings → Check for Updates** does it on demand.
+
+Phones still on 1.0 or 1.1 don't have that button: close Spotter fully (swipe it away in the app switcher), open it while online, and it reloads into the new version by itself within a few seconds.
 
 ## Your data
 
-Workouts are saved only on the phone (no account, no server). Back up via **History → ··· → Export Backup** and keep the file in Files or iCloud Drive. **Import Backup** restores it.
+Workouts are saved only on the phone (no account, no server), and Spotter reminds you after 3 workouts without a backup. Back up via **Settings → Backup → Back Up Now** and keep the file in Files or iCloud Drive. **Restore a Backup** (same place, or on Today in an empty app) brings it back.
 
 ## Files
 

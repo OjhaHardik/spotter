@@ -221,7 +221,7 @@ select.in{text-align:right;text-align-last:right;color:var(--ink2)}
 /* tab bar */
 .tabbar{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:max(12px,calc(env(safe-area-inset-bottom) - 8px));display:flex;padding:4px;border-radius:999px;
   background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 0 0 .5px var(--edge),0 10px 30px -8px rgba(0,0,0,.25)}
-.tabbar button{width:96px;height:56px;border:0;border-radius:999px;background:none;display:grid;place-items:center;align-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--ink);transition:background-color .2s,color .2s}
+.tabbar button{width:min(96px,calc((100vw - 32px)/4));height:56px;border:0;border-radius:999px;background:none;display:grid;place-items:center;align-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--ink);transition:background-color .2s,color .2s}
 .tabbar button.on{color:var(--tint);background:var(--fill)}
 
 /* sheets */
@@ -263,6 +263,7 @@ body:has(.sheet.in:not(.under) .stack) :is(#rest,#run){bottom:calc(max(12px,env(
 <section class="page" id="p-today"><p class="loading">Loading…</p></section>
 <section class="page" id="p-lib" hidden></section>
 <section class="page" id="p-hist" hidden></section>
+<section class="page" id="p-set" hidden></section>
 <nav class="tabbar" aria-label="Sections"></nav>
 <div id="scrim"></div>
 <div id="rest" role="timer" aria-live="off"></div>
@@ -299,7 +300,7 @@ const I={
   check:sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>',20,2.8), search:sv('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/>',18,2.3),
   repeat:sv('<path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5v1a5 5 0 0 1-5 5H4"/>',18,2.2),
   loop:sv('<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.3 2.8v4.4h-4.4"/>',22,2.3), up:sv('<path d="M12 19V5.5M6 11l6-6 6 6"/>',15,2.6),
-  more:`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg>`,
+  gear:sv('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/><circle cx="12" cy="12" r="6.6"/>',24,2.1),
   grid:`<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.4"/><rect x="13" y="3" width="8" height="8" rx="2.4"/><rect x="3" y="13" width="8" height="8" rx="2.4"/><rect x="13" y="13" width="8" height="8" rx="2.4"/></svg>`,
   cal:sv('<rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/>',24,2.1),
   timer:sv('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M9.5 2.5h5"/>',17,2.4),
@@ -309,7 +310,8 @@ const I={
 };
 
 /* ---------- data ---------- */
-const KEY='spotter.v1';
+const VERSION='1.2';
+const KEY='spotter.v1',BK='spotter.backup';  // BK: day of the last backup
 const IMG='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
 let S=load();
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch{}return{days:{},custom:[],rest:90,...o}}
@@ -409,16 +411,21 @@ const thumb=e=>`<span class="th">${db(24)}${e.images?.[0]?img(e.images[0]):''}</
 const demo=(e,cls='')=>`<button class="demo ${cls}" data-a="pause" aria-label="Pause or play demo">${db(cls?28:48)}${e.images?.[0]?img(e.images[0]):''}${e.images?.[1]?img(e.images[1],'f2'):''}</button>`;
 
 /* ---------- state ---------- */
+const SW='serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost');
 let sel=todayIso(),tab='today';
 const nav=(title,right='')=>`<div class="nav"><span></span><b class="nav-t">${esc(title)}</b><div class="nav-r">${right}</div></div>`;
 const navState=p=>p.classList.toggle('scrolled',p.scrollTop>36);
-function refresh(){renderToday();if(tab==='hist')renderHist();[...stack].forEach(s=>s.draw?.())}
+function refresh(){renderToday();if(tab==='hist')renderHist();if(tab==='set')renderSet();[...stack].forEach(s=>s.draw?.())}
 function redraw(){refresh();[...stack].forEach(s=>s.en&&drawLog(s))}
 
 /* ---------- Today ---------- */
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+const card=(b,p,a,l)=>`<div class="hint"><p><b>${b}</b>${p}</p><button class="pillbtn" data-a="${a}">${l}</button></div>`;
+const unsaved=()=>{const b=localStorage.getItem(BK)||'';return Object.keys(S.days).filter(d=>d>b&&started(d).length).length};
 function hintHTML(){
+  if(ready)return card('New version ready','Your workouts stay as they are.','update','Update');
+  if((!isIOS||standalone)&&unsaved()>=3)return card('Back up your workouts',`${unsaved()} workouts exist only on this phone. Save a copy to Files.`,'export','Back Up');
   if(!isIOS||standalone||localStorage.getItem('spotter.hint'))return'';
   return `<div class="hint"><p><b>Install Spotter</b>Tap <b style="display:inline">Share</b>, then <b style="display:inline">Add to Home Screen</b>. Your workouts are saved inside the installed app.</p><button class="circ sm" data-a="hintx" aria-label="Dismiss">${I.x}</button></div>`;
 }
@@ -455,7 +462,7 @@ function renderToday(){
   for(const en of st)for(const s of en.sets)if(has(s)){sets++;if(en.kind==='weight')vol+=(s.w||0)*(s.r||0);if(en.kind==='time')time+=s.t||0}
   const past=Object.keys(S.days).some(d=>d!==sel&&started(d).length);
   const add=`<button class="btn primary" data-a="pick">${I.plus}Add Exercise</button><button class="btn plain" data-a="newcircuit">${I.loop}New Circuit</button>`,
-        rep=past?`<button class="btn plain" data-a="repeat">${I.repeat}Repeat a Past Workout</button>`:'';
+        rep=past?`<button class="btn plain" data-a="repeat">${I.repeat}Repeat a Past Workout</button>`:Object.keys(S.days).length?'':`<button class="btn plain" data-a="import">${I.inn}Restore a Backup</button>`;
   p.innerHTML=`<div class="wrap">${nav(title,(sel!==t?'<button class="pillbtn" data-a="gotoday">Today</button>':'')+`<button class="circ" data-a="pick" aria-label="Add exercise">${I.plus}</button>`)}
   <header class="lt"><p class="eyebrow">${fLong.format(fromIso(sel))}</p><h1>${esc(title)}</h1></header>
   ${hintHTML()}${weekHTML()}
@@ -502,7 +509,7 @@ function renderHist(){
   const p=$('#p-hist'),t=todayIso(),days=Object.keys(S.days).filter(d=>started(d).length).sort().reverse();
   const now=new Date(),mon=iso(addDays(now,-((now.getDay()+6)%7)));
   const wk=days.filter(d=>d>=mon&&d<=t).length,mo=days.filter(d=>d.startsWith(t.slice(0,7))).length;
-  let h=`<div class="wrap">${nav('History',`<button class="circ" data-a="settings" aria-label="Settings and backup">${I.more}</button>`)}<header class="lt"><h1>History</h1></header>
+  let h=`<div class="wrap">${nav('History')}<header class="lt"><h1>History</h1></header>
   <div class="stats"><div><small>This week</small><b>${wk}</b></div><div><small>This month</small><b>${mo}</b></div><div><small>All time</small><b>${days.length}</b></div></div>`;
   if(!days.length)h+=`<div class="empty">${I.cal}<b>No workouts yet</b><p>Log a set on the Today tab and it shows up here.</p></div>`;
   let cur='';
@@ -668,23 +675,31 @@ function saveCustom(sh){
   toast(sh.cid?'Saved':sh.add?`Added ${name}`:'Exercise created');
 }
 /* settings */
-function openSettings(){
-  const sh=sheet({title:'Settings'});
-  sh.body.innerHTML=`<h3 class="sec" style="margin-top:8px">Rest timer</h3>
+const lastBackup=()=>{const b=localStorage.getItem(BK);return b?dayWord(b):'never'};
+function renderSet(){
+  const p=$('#p-set'),row=(a,ic,b,sub,end='')=>`<button class="xrow" data-a="${a}"><span class="th ci">${ic}</span><span class="xm"><b>${b}</b><small>${sub}</small></span>${end}</button>`;
+  p.innerHTML=`<div class="wrap">${nav('Settings')}<header class="lt"><h1>Settings</h1></header>
+  <div class="group">${ready?row('update',I.loop,'Update Now','A new version is ready'):row('checkup',I.loop,'Check for Updates',`You have version ${VERSION}`)}${row('backup',I.out,'Backup',`Last backup: ${lastBackup()}`,I.chev)}</div>
+  <p class="fn">Updating keeps your workouts. Deleting Spotter from the Home Screen deletes them, so never delete it to update.</p>
+  <h2 class="sec">Rest timer</h2>
   <div class="seg">${[60,90,120,180].map(s=>`<button class="${S.rest===s?'on':''}" data-a="restset" data-s="${s}">${s<120?s+' s':s/60+' min'}</button>`).join('')}</div>
   <p class="fn">Starts when you tick off a set.</p>
-  <h3 class="sec">Backup</h3>
-  <div class="group"><button class="row tint" data-a="export">${I.out}<span>Export Backup</span></button><button class="row tint" data-a="import">${I.inn}<span>Import Backup</span></button></div>
-  <p class="fn">Your workouts are stored only on this phone. Export a backup now and then and keep it in Files or iCloud Drive.</p>
-  <h3 class="sec">About</h3>
-  <div class="card"><p style="margin:0;font-size:15px;line-height:1.45;color:var(--ink2)">Spotter 1.1 · Exercise demos and instructions come from <b>free-exercise-db</b> (public domain). Trainer notes cover ${POP.size} common exercises.</p></div>`;
+  <p class="fn" style="margin-top:28px">Exercise demos and instructions come from free-exercise-db (public domain). Trainer notes cover ${POP.size} common exercises.</p></div>`;
+  navState(p);
+}
+function openBackup(){
+  const sh=sheet({title:'Backup'});
+  (sh.draw=()=>{sh.body.innerHTML=`<p class="fn" style="margin-top:8px;font-size:15px">Your workouts are stored only on this phone. Save a backup to Files or iCloud Drive, and you can get them back if you lose the phone or delete the app.</p>
+  <div class="actions"><button class="btn primary" data-a="export">${I.out}Back Up Now</button><button class="btn plain" data-a="import">${I.inn}Restore a Backup</button></div>
+  <p class="fn" style="text-align:center;margin-top:14px">Last backup: ${lastBackup()}</p>`})();
 }
 async function exportData(){
   const name=`spotter-backup-${todayIso()}.json`,blob=new Blob([JSON.stringify({app:'spotter',exported:new Date().toISOString(),...S})],{type:'application/json'});
   const file=new File([blob],name,{type:'application/json'});
-  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});backedUp(todayIso());return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);backedUp(todayIso());
 }
+function backedUp(d){localStorage.setItem(BK,d);refresh()}
 $('#imp').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{
@@ -692,7 +707,7 @@ $('#imp').addEventListener('change',async e=>{
     if(!o||typeof o.days!=='object')throw 0;
     const n=Object.keys(o.days).length;
     if(!confirm(`Replace everything on this phone with this backup (${n} days)?`))return;
-    S={days:o.days,custom:Array.isArray(o.custom)?o.custom:[],rest:+o.rest||90};save();
+    S={days:o.days,custom:Array.isArray(o.custom)?o.custom:[],rest:+o.rest||90};save();backedUp(String(o.exported||'').slice(0,10));
     S.custom.forEach(addCustom);redrawLibs();refresh();closeSheet();toast('Backup restored');
   }catch{toast('That file isn’t a Spotter backup')}
 });
@@ -747,15 +762,34 @@ function stopRun(){
   en.kind='time';record(en,date,{t,d:true});toast(`${ex(en.ex).name}: ${fmtT(t)} saved`);
 }
 
+/* ---------- updates ----------
+   The app runs from the phone's cache. This compares the cached files with the server's, stores new ones, and offers a reload. */
+let ready=false,checked=0;
+function setReady(){if(!ready){ready=true;renderToday();if(tab==='set')renderSet()}}
+async function checkUpdate(){
+  checked=Date.now();
+  const c=await caches.open('spotter-app-v2');  // same name as in sw.js
+  const got=await Promise.all((await c.keys()).map(async k=>{
+    const res=await fetch(k.url,{cache:'no-cache',headers:{'x-fresh':'1'}});if(!res.ok)throw res.status;
+    return{k,res,diff:await res.clone().text()!==await(await c.match(k)).text()};
+  }));
+  const fresh=got.filter(g=>g.diff);
+  await Promise.all(fresh.map(g=>c.put(g.k,g.res)));
+  if(fresh.length)setReady();
+  (await navigator.serviceWorker.getRegistration())?.update().catch(()=>{});
+}
+const autoCheck=()=>{if(SW&&Date.now()-checked>6e5)checkUpdate().catch(()=>{checked=0})};  // at most every 10 minutes
+
 /* ---------- toast ---------- */
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800)}
 
 /* ---------- actions ---------- */
 function showTab(t){
   if(t===tab){$('#p-'+t).scrollTo({top:0,behavior:'smooth'});return}
-  tab=t;for(const n of ['today','lib','hist'])$('#p-'+n).hidden=n!==t;
+  tab=t;for(const n of ['today','lib','hist','set'])$('#p-'+n).hidden=n!==t;
   $$('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
   if(t==='hist')renderHist();
+  if(t==='set')renderSet();
 }
 const A={
   tab:t=>showTab(t.dataset.tab),
@@ -764,7 +798,7 @@ const A={
   gotoday:()=>{sel=todayIso();renderToday()},
   wk:t=>{sel=iso(addDays(fromIso(sel),+t.dataset.d));renderToday()},
   day:t=>{sel=t.dataset.d;renderToday()},
-  pick:()=>openPicker(), newcircuit:()=>openPicker(uid()), circuit:t=>openCircuit(t.dataset.c), repeat:openRepeat, settings:openSettings, newex:()=>openCustom(),
+  pick:()=>openPicker(), newcircuit:()=>openPicker(uid()), circuit:t=>openCircuit(t.dataset.c), repeat:openRepeat, backup:openBackup, newex:()=>openCustom(),
   log:t=>openLog(t.dataset.en),
   detail:t=>openDetail(t.dataset.id,t.dataset.from,t.closest('[data-lib]')?._st.c),
   pause:t=>t.classList.toggle('paused'),
@@ -823,6 +857,14 @@ const A={
   restset:t=>{S.rest=+t.dataset.s;save();$$('button',t.parentNode).forEach(b=>b.classList.toggle('on',b===t))},
   restadd:()=>{restEnd+=30000;tickRest()},
   restx:()=>{clearInterval(restIv);restEnd=0;$('#rest').className=''},
+  update:()=>location.reload(),
+  checkup:async t=>{
+    if(!SW){location.reload();return}
+    const l=$('b',t);l.textContent='Checking…';t.disabled=true;
+    let bad=false;try{await checkUpdate()}catch{bad=true}
+    t.disabled=false;l.textContent='Check for Updates';  // if there is one, setReady has already redrawn this row
+    toast(ready?'New version ready':bad?'Couldn’t check. Are you online?':'You have the latest version');
+  },
   export:exportData, import:()=>$('#imp').click(),
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a]){A[t.dataset.a](t,e)}});
@@ -847,13 +889,14 @@ document.addEventListener('input',e=>{
 $$('.page').forEach(p=>p.addEventListener('scroll',()=>navState(p),{passive:true}));
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)return;
+  autoCheck();
   const t=todayIso();if(sel<t&&sel===iso(addDays(new Date(),-1))&&!stack.length){sel=t;refresh()}
   if(restEnd)tickRest();
   if(run){keepAwake();tickRun()}
 });
 
 /* ---------- boot ---------- */
-$('.tabbar').innerHTML=[['today','Today',db(26)],['lib','Exercises',I.grid],['hist','History',I.cal]]
+$('.tabbar').innerHTML=[['today','Today',db(26)],['lib','Exercises',I.grid],['hist','History',I.cal],['set','Settings',I.gear]]
   .map(([k,l,ic])=>`<button class="${k==='today'?'on':''}" data-a="tab" data-tab="${k}">${ic}<span>${l}</span></button>`).join('');
 (async()=>{
   try{
@@ -865,8 +908,12 @@ $('.tabbar').innerHTML=[['today','Today',db(26)],['lib','Exercises',I.grid],['hi
   try{setRun(JSON.parse(localStorage.getItem(RUN)))}catch{}
   renderToday();renderLib();
   navigator.storage?.persist?.();
+  autoCheck();
 })();
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
+if(SW){
+  if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',setReady);  // sw.js itself was updated
+  navigator.serviceWorker.register('sw.js');
+}
 </script>
 </body>
 </html>
