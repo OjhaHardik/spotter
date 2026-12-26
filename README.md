@@ -26,6 +26,8 @@ On each phone, Spotter looks for a new version when it's opened (at most every 1
 
 Phones still on 1.0 or 1.1 don't have that button: close Spotter fully (swipe it away in the app switcher), open it while online, and it reloads into the new version by itself within a few seconds.
 
+Changing the icon: replace the files in `icons/` and raise the `?v=` number in `index.html` and `manifest.webmanifest`. iPhones keep the icon from the day the app was added, so only new installs get it. Never delete or rename a file listed in `sw.js`, or phones that have it stop getting updates.
+
 ## Your data
 
 Workouts are saved only on the phone (no account, no server), and Spotter reminds you after 3 workouts without a backup. Back up via **Settings → Backup → Back Up Now** and keep the file in Files or iCloud Drive. **Restore a Backup** (same place, or on Today in an empty app) brings it back.
